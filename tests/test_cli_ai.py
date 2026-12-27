@@ -1,3 +1,4 @@
+import json
 import os
 
 import pytest
@@ -100,6 +101,20 @@ def test_google_settings_come_from_env_file_and_flags_win(tmp_path, monkeypatch)
     monkeypatch.setattr("script_calendar.adapters.google_calendar.GoogleCalendarAdapter", FakeAdapter)
     assert main(["c.csv", "--test-connection", "--timezone", "UTC"]) == 0
     assert used == {"calendar_id": "primary", "credentials_file": "cred.json", "timezone": "UTC"}
+
+
+def test_dry_run_previews_descriptions_in_terminal_and_json(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "c.csv").write_text(
+        'title,start,end,description\nProva,2026-01-12T08:30,,"Levar lápis, caneta"\nResultado,2026-01-15,,\n',
+        encoding="utf-8")
+    assert main(["c.csv", "--dry-run", "--output", "preview.json"]) == 0
+    output = capsys.readouterr().out
+    assert "Descrição: Levar lápis, caneta" in output
+    assert output.count("Descrição:") == 1
+    exam, result = json.loads((tmp_path / "preview.json").read_text(encoding="utf-8"))
+    assert exam["description"] == "Levar lápis, caneta"
+    assert "description" not in result
 
 
 def test_confirm_hides_preview_list(tmp_path, monkeypatch, capsys):
