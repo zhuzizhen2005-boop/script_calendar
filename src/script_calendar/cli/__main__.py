@@ -101,10 +101,16 @@ def main(argv: list[str] | None = None) -> int:
     if not args.confirm:  # when sending, the send loop already reports each event
         for e in events:
             print(f"- {e.title}: {_format_dt(e.start)} -> {_format_dt(e.end)}")
+            if e.description:
+                print(f"  Descrição: {e.description}")
     if args.output:
         try:
-            out = [{"id": ev.id, "title": ev.title, "start": _iso(ev.start), "end": _iso(ev.end)}
-                   for ev in events]
+            out = []
+            for ev in events:
+                item = {"id": ev.id, "title": ev.title, "start": _iso(ev.start), "end": _iso(ev.end)}
+                if ev.description:
+                    item["description"] = ev.description
+                out.append(item)
             with open(args.output, "w", encoding="utf8") as f:
                 json.dump(out, f, indent=2, ensure_ascii=False)
             print(f"Wrote preview to {args.output}")
