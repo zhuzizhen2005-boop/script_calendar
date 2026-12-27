@@ -38,7 +38,8 @@ flowchart LR
 2. **Validação** — `split_valid_rows` descarta linhas sem título, com data fora do ISO, com fuso ou com fim antes do início; a CLI lista as descartadas.
 3. **CSV** — `write_event_csv` grava `arquivo.csv` ao lado do PDF e nunca sobrescreve um CSV existente (pode conter a revisão do usuário).
 4. **Leitura** — `extract_events_from_csv` lê `title`, `start`, `end` e `description` em ISO. Evento com hora de início e sem fim dura 1 hora.
-5. **Envio** — para cada evento, `find_by_summary` procura pelo título; se acha, `update` no primeiro resultado; senão, `add`.
+5. **Pré-visualização** — a CLI inclui a descrição no terminal e no JSON de `--output` quando preenchida.
+6. **Envio** — para cada evento, `find_by_summary` procura pelo título; se acha, `update` no primeiro resultado; senão, `add`.
 
 ## Decisões técnicas
 

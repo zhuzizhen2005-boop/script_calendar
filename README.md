@@ -134,8 +134,8 @@ O envio é feito só a partir de CSV: rodar `agenda arquivo.pdf` sem `--ai` most
 | Argumento | Descrição |
 |---|---|
 | `pdf` | PDF (com `--ai`) ou CSV de entrada |
-| `--dry-run` | Só mostra os eventos do CSV |
-| `--output` | Grava a pré-visualização em JSON |
+| `--dry-run` | Mostra os eventos do CSV com a descrição, quando preenchida, sem enviar nada |
+| `--output` | Grava a pré-visualização em JSON, incluindo `description` quando preenchida |
 | `--credentials` / `--calendar-id` | Chave do service account e calendário de destino (padrão: `GOOGLE_CREDENTIALS` / `GOOGLE_CALENDAR_ID`) |
 | `--timezone` | Fuso IANA para eventos com horário (padrão: `TIMEZONE` ou `UTC`) |
 | `--test-connection` | Só valida o acesso ao calendário |
